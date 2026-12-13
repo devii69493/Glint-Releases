@@ -27,6 +27,9 @@ a{color:inherit}
 .btn[aria-disabled=true]{opacity:.6;cursor:default}
 .lead{color:var(--mute);font-size:17px;max-width:62ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.cmd{display:flex;gap:8px;align-items:center;margin-top:10px;background:#05070b;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 8px 8px 12px}
+.cmd code{flex:1;font:13px ui-monospace,Menlo,monospace;color:#5ee6c8;overflow-x:auto;white-space:nowrap}
+.cmd button{cursor:pointer;border:0;border-radius:7px;padding:6px 10px;background:#2a2f39;color:#fff;font:600 12px inherit}
 </style>
 </head>
 <body>
@@ -113,11 +116,12 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
     <div>
       <h2>Widgets that belong on a Mac</h2>
       <ul>
-        <li><div><b>Clocks, date and calendar</b><span>Digital or analog, 12 or 24 hour, at any size.</span></div></li>
-        <li><div><b>System at a glance</b><span>CPU, memory and disk rings, a live CPU graph, network speed and battery.</span></div></li>
-        <li><div><b>Weather and now playing</b><span>Today and a 3-day outlook, plus the track playing in Music or Spotify.</span></div></li>
-        <li><div><b>Drag, snap, done</b><span>Grid and alignment guides line everything up perfectly.</span></div></li>
-        <li><div><b>20 themes</b><span>From Glass and Neon to Paper and Terminal, or tune your own colours and corners.</span></div></li>
+        <li><div><b>28 widgets</b><span>Flip, word, binary and world clocks, countdowns, moon phase, sunrise and sunset, daily quotes, to-do lists, photo frames and more.</span></div></li>
+        <li><div><b>System at a glance</b><span>CPU, memory and disk rings, live graphs, top apps, network speed and battery.</span></div></li>
+        <li><div><b>Scenes in one click</b><span>Wallpaper, theme and layout switch together. Use a starter scene or save your own, right from the menu bar.</span></div></li>
+        <li><div><b>Focus timer</b><span>A Pomodoro timer in your menu bar with a desktop countdown and a notification when time is up.</span></div></li>
+        <li><div><b>Drag, snap, done</b><span>Alignment guides, undo and duplicate. Keyboard shortcuts for everything.</span></div></li>
+        <li><div><b>30 themes</b><span>Frosted glass, Neon, Tokyo Night, Paper and more, or tune your own colours and corners.</span></div></li>
       </ul>
     </div>
     <div class="shot"><img src="media/themes-panel.jpg" alt="Glint's Themes tab with theme cards and fine-tune controls" loading="lazy"></div>
@@ -146,7 +150,8 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
         <h3>Free</h3>
         <div class="price">₹0</div>
         <ul>
-          <li>All desktop widgets</li>
+          <li>All 28 desktop widgets</li>
+          <li>Focus timer, scenes and shortcuts</li>
           <li>6 themes and full colour controls</li>
           <li>Stone Sentinel live wallpaper</li>
           <li>Custom HTML skins</li>
@@ -159,7 +164,8 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
         <ul>
           <li>Every cinematic 4K live wallpaper</li>
           <li>All new wallpaper packs as they're added</li>
-          <li>All 20 themes</li>
+          <li>Wallpaper shuffle with crossfades</li>
+          <li>All 30 themes, including frosted glass</li>
           <li>Your own video or a YouTube video as wallpaper</li>
           <li>Use on up to 3 of your Macs</li>
         </ul>
@@ -188,7 +194,8 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
     <div class="dl">
       <div class="step"><h3>Download</h3><p>Pick the version for your Mac below. Not sure? Apple menu → About This Mac: "Apple M1" or newer means Apple Silicon.</p></div>
       <div class="step"><h3>Drag to Applications</h3><p>Open the downloaded file and drag Glint into your Applications folder.</p></div>
-      <div class="step"><h3>Make it yours</h3><p>Open Glint, add widgets from the gallery, pick a wallpaper and press Arrange to place everything.</p></div>
+      <div class="step"><h3>Allow it once</h3><p>Glint is not yet notarised by Apple, so macOS blocks the first launch. Open Terminal, paste this and press Return, then open Glint:</p>
+        <div class="cmd"><code id="xcmd">xattr -cr /Applications/Glint.app</code><button type="button" id="copyCmd">Copy</button></div></div>
     </div>
     <div class="dlbtns">
       <a class="btn mint" id="dlArm" href="#download">Download for Apple Silicon</a>
@@ -269,6 +276,8 @@ footer .brand img{width:22px;height:22px}
   set(document.getElementById('dlArm'), CONFIG.downloadArm, 'Coming soon');
   set(document.getElementById('dlIntel'), CONFIG.downloadIntel, 'Coming soon');
   if (!CONFIG.downloadArm) document.getElementById('dlNote').textContent = 'Downloads open soon.';
+  else document.getElementById('dlNote').textContent = 'Free download · macOS 12 or later';
+  var cb = document.getElementById('copyCmd'); if (cb) cb.addEventListener('click', function () { navigator.clipboard.writeText(document.getElementById('xcmd').textContent).then(function () { cb.textContent = 'Copied'; setTimeout(function () { cb.textContent = 'Copy'; }, 1500); }); });
   document.querySelectorAll('.js-buy').forEach((a) => { if (CONFIG.checkout) a.href = CONFIG.checkout; });
   if (!CONFIG.checkout) document.querySelectorAll('.plan.pro .js-buy').forEach((a) => { a.setAttribute('aria-disabled', 'true'); a.textContent = 'Pro opens soon'; });
   if (CONFIG.email) {
