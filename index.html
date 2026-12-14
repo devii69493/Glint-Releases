@@ -279,7 +279,7 @@ footer .brand img{width:22px;height:22px}
   else document.getElementById('dlNote').textContent = 'Free download · macOS 12 or later';
   var cb = document.getElementById('copyCmd'); if (cb) cb.addEventListener('click', function () { navigator.clipboard.writeText(document.getElementById('xcmd').textContent).then(function () { cb.textContent = 'Copied'; setTimeout(function () { cb.textContent = 'Copy'; }, 1500); }); });
   document.querySelectorAll('.js-buy').forEach((a) => { if (CONFIG.checkout) a.href = CONFIG.checkout; });
-  if (!CONFIG.checkout) document.querySelectorAll('.plan.pro .js-buy').forEach((a) => { a.setAttribute('aria-disabled', 'true'); a.textContent = 'Pro opens soon'; });
+  if (!CONFIG.checkout) document.querySelectorAll('.js-buy').forEach((a) => { a.textContent = 'Pro · Coming soon'; if (a.closest('.plan')) a.setAttribute('aria-disabled', 'true'); });
   if (CONFIG.email) {
     const mail = (el) => { el.textContent = ''; const a = document.createElement('a'); a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; el.append(a); };
     mail(document.getElementById('footContact'));
